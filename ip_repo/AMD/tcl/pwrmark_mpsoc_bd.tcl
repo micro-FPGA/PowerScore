@@ -252,9 +252,7 @@ proc create_root_design { parentCell } {
      catch {common::send_gid_msg -ssname BD::TCL -id 2096 -severity "ERROR" "Unable to referenced block <$block_name>. Please add the files for ${block_name}'s definition into the project."}
      return 1
    }
-    set_property CONFIG.C_NUM_CHAINS {100} $pwrmark_0
-
-
+  
   # Create instance: Toggle5s5s_0, and set properties
   set block_name Toggle5s5s
   set block_cell_name Toggle5s5s_0
@@ -269,16 +267,13 @@ proc create_root_design { parentCell } {
   # Create instance: clk_wiz_0, and set properties
   set clk_wiz_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:clk_wiz:6.0 clk_wiz_0 ]
   set_property -dict [list \
-    CONFIG.CLKOUT1_JITTER {111.880} \
-    CONFIG.CLKOUT1_PHASE_ERROR {105.462} \
-    CONFIG.CLKOUT1_REQUESTED_OUT_FREQ {299.997} \
-    CONFIG.CLKOUT2_JITTER {137.683} \
-    CONFIG.CLKOUT2_PHASE_ERROR {105.462} \
-    CONFIG.CLKOUT2_REQUESTED_OUT_FREQ {99.999} \
+    CONFIG.CLKOUT1_JITTER {94.863} \
+    CONFIG.CLKOUT1_REQUESTED_OUT_FREQ {300.000} \
+    CONFIG.CLKOUT2_JITTER {115.833} \
+    CONFIG.CLKOUT2_PHASE_ERROR {87.181} \
     CONFIG.CLKOUT2_USED {true} \
-    CONFIG.MMCM_CLKFBOUT_MULT_F {9.000} \
-    CONFIG.MMCM_CLKOUT0_DIVIDE_F {3.000} \
-    CONFIG.MMCM_CLKOUT1_DIVIDE {9} \
+    CONFIG.MMCM_CLKOUT0_DIVIDE_F {4.000} \
+    CONFIG.MMCM_CLKOUT1_DIVIDE {12} \
     CONFIG.NUM_OUT_CLKS {2} \
     CONFIG.USE_RESET {false} \
   ] $clk_wiz_0

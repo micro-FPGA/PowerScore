@@ -56,7 +56,7 @@ if { [string first $scripts_vivado_version $current_vivado_version] == -1 } {
 
 set list_projs [get_projects -quiet]
 if { $list_projs eq "" } {
-   create_project project_1 myproj -part xc7a35tcsg324-1
+   create_project project_1 myproj -part xc7a200tfbg484-1
 }
 
 
@@ -227,7 +227,7 @@ proc create_root_design { parentCell } {
 
 
   # Create interface ports
-  set CLK [ create_bd_intf_port -mode Slave -vlnv xilinx.com:interface:diff_clock_rtl:1.0 CLK ]
+  set clk [ create_bd_intf_port -mode Slave -vlnv xilinx.com:interface:diff_clock_rtl:1.0 clk ]
 
 
   # Create ports
@@ -243,7 +243,10 @@ proc create_root_design { parentCell } {
      catch {common::send_gid_msg -ssname BD::TCL -id 2096 -severity "ERROR" "Unable to referenced block <$block_name>. Please add the files for ${block_name}'s definition into the project."}
      return 1
    }
-    set_property CONFIG.C_NUM_CHAINS {40} $pwrmark_0
+    set_property -dict [list \
+    CONFIG.C_CHAIN_LENGTH {1000} \
+    CONFIG.C_NUM_CHAINS {100} \
+  ] $pwrmark_0
 
 
   # Create instance: Toggle5s5s_0, and set properties
@@ -261,13 +264,17 @@ proc create_root_design { parentCell } {
   set clk_wiz_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:clk_wiz:6.0 clk_wiz_0 ]
   set_property -dict [list \
     CONFIG.CLKOUT1_JITTER {130.958} \
+    CONFIG.CLKOUT1_PHASE_ERROR {98.575} \
     CONFIG.CLKOUT1_REQUESTED_OUT_FREQ {100.000} \
     CONFIG.CLKOUT2_JITTER {130.958} \
     CONFIG.CLKOUT2_PHASE_ERROR {98.575} \
+    CONFIG.CLKOUT2_REQUESTED_OUT_FREQ {100.000} \
     CONFIG.CLKOUT2_USED {true} \
+    CONFIG.MMCM_CLKFBOUT_MULT_F {10.000} \
     CONFIG.MMCM_CLKOUT0_DIVIDE_F {10.000} \
     CONFIG.MMCM_CLKOUT1_DIVIDE {10} \
     CONFIG.NUM_OUT_CLKS {2} \
+    CONFIG.PRIM_IN_FREQ {100} \
     CONFIG.USE_RESET {false} \
   ] $clk_wiz_0
 
@@ -281,7 +288,7 @@ proc create_root_design { parentCell } {
   set util_ds_buf_1 [ create_bd_cell -type ip -vlnv xilinx.com:ip:util_ds_buf:2.2 util_ds_buf_1 ]
 
   # Create interface connections
-  connect_bd_intf_net -intf_net CLK_IN_D_0_1 [get_bd_intf_ports CLK] [get_bd_intf_pins util_ds_buf_1/CLK_IN_D]
+  connect_bd_intf_net -intf_net CLK_IN_D_0_1 [get_bd_intf_ports clk] [get_bd_intf_pins util_ds_buf_1/CLK_IN_D]
 
   # Create port connections
   connect_bd_net -net Toggle5s5s_0_ctrl  [get_bd_pins Toggle5s5s_0/ctrl] \
